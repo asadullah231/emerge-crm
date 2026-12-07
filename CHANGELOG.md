@@ -3,6 +3,14 @@
 All notable changes to Emerge CRM. Format loosely follows Keep a Changelog;
 versions follow semantic versioning (one minor version per completed milestone).
 
+## v0.53.1 - Funding leads button and clearer task form (2026-12-07)
+
+- Dashboard toolbar gets a Funding leads button next to Outreach
+  dashboard, opening the Funding Leads dashboard.
+- The task form explains a grey Add button ("Type the task first"),
+  shows Adding while saving, and shows the error if a task cannot be
+  saved.
+
 ## v0.53.0 - Dashboard complete: right numbers, report cards, list dashboards (2026-11-21)
 
 - Key numbers count Submissions and Hires from pipeline stage moves
