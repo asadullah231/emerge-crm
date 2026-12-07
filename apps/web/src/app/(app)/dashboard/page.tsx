@@ -501,14 +501,24 @@ export default function DashboardPage() {
               <Download /> Export CSV
             </Button>
             {me.data?.workspace?.bdOutreach ? (
-              <a
-                href="https://bd.187-127-75-106.sslip.io/dashboard"
-                target="_blank"
-                rel="noreferrer"
-                className={buttonVariants({ variant: "outline", size: "sm" })}
-              >
-                <ExternalLink /> Outreach dashboard
-              </a>
+              <>
+                <a
+                  href="https://bd.187-127-75-106.sslip.io/dashboard"
+                  target="_blank"
+                  rel="noreferrer"
+                  className={buttonVariants({ variant: "outline", size: "sm" })}
+                >
+                  <ExternalLink /> Outreach dashboard
+                </a>
+                <a
+                  href="https://leads.187-127-75-106.sslip.io/"
+                  target="_blank"
+                  rel="noreferrer"
+                  className={buttonVariants({ variant: "outline", size: "sm" })}
+                >
+                  <ExternalLink /> Funding leads
+                </a>
+              </>
             ) : null}
             <Button type="button" size="sm" onClick={() => setLibraryOpen(true)}>
               <Plus /> Add card
