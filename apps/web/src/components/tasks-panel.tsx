@@ -52,6 +52,7 @@ export function TasksPanel({
   const refresh = () => utils.tasks.byEntity.invalidate({ entityType, entityId });
   const create = trpc.tasks.create.useMutation({
     onSuccess: () => {
+      create.reset();
       setSubject("");
       setDueAt("");
       setAssigneeId("");
@@ -205,9 +206,18 @@ export function TasksPanel({
                 </option>
               ))}
           </select>
-          <Button onClick={add} disabled={create.isPending || !subject.trim()}>
-            Add
+          <Button
+            onClick={add}
+            disabled={create.isPending || !subject.trim()}
+            title={subject.trim() ? undefined : "Type the task first"}
+          >
+            {create.isPending ? "Adding..." : "Add"}
           </Button>
+          {create.error ? (
+            <p className="w-full text-xs text-red-600" role="alert">
+              Could not add the task: {create.error.message}
+            </p>
+          ) : null}
         </div>
       ) : null}
     </div>
